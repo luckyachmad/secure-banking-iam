@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: secure-banking-iam
+  datasource:
+    url: jdbc:postgresql://localhost:5432/banking_iam
+    username: postgres
+    password: qwertyuiop
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+
+  endpoint:
+    health:
+      show-details: never
