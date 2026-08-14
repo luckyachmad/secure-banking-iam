@@ -1,4 +1,4 @@
-package com.example.bankingiam.customer;
+package com.example.bankingiam.customer.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

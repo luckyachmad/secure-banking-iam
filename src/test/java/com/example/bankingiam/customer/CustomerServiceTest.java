@@ -6,6 +6,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.example.bankingiam.customer.dto.CreateCustomerRequest;
+import com.example.bankingiam.customer.dto.CustomerResponse;
+
 import java.util.Optional;
 import java.util.UUID;
 

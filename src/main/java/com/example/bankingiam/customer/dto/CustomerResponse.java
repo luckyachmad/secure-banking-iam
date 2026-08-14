@@ -1,4 +1,4 @@
-package com.example.bankingiam.customer;
+package com.example.bankingiam.customer.dto;
 
 import java.time.Instant;
 import java.util.UUID;

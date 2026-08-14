@@ -1,9 +1,11 @@
-package com.example.bankingiam.transaction;
+package com.example.bankingiam.transaction.dto;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
+
+import com.example.bankingiam.transaction.TransactionType;
 
 public record CreateTransactionRequest(
 
