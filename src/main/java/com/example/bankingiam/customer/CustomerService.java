@@ -10,26 +10,43 @@ public class CustomerService {
 
     private final CustomerRepository customerRepository;
 
-    public CustomerService(
-            CustomerRepository customerRepository
-    ) {
+    public CustomerService(CustomerRepository customerRepository) {
         this.customerRepository = customerRepository;
     }
 
     @Transactional
-    public Customer create(
-            CreateCustomerRequest request
-    ) {
-
-        String customerNumber =
-                "CUST-" + UUID.randomUUID();
+    public CustomerResponse create(CreateCustomerRequest request) {
 
         Customer customer = new Customer(
-                customerNumber,
+                "CUST-" + UUID.randomUUID(),
                 request.fullName(),
                 request.email()
         );
 
-        return customerRepository.save(customer);
+        Customer saved = customerRepository.save(customer);
+
+        return toResponse(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public CustomerResponse getById(UUID id) {
+
+        Customer customer = customerRepository.findById(id)
+                .orElseThrow(() ->
+                        new CustomerNotFoundException(id)
+                );
+
+        return toResponse(customer);
+    }
+
+    private CustomerResponse toResponse(Customer customer) {
+
+        return new CustomerResponse(
+                customer.getId(),
+                customer.getCustomerNumber(),
+                customer.getFullName(),
+                customer.getEmail(),
+                customer.getCreatedAt()
+        );
     }
 }

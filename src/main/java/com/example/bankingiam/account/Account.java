@@ -70,4 +70,8 @@ public class Account {
     public Instant getCreatedAt() {
         return createdAt;
     }
+
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
+    }
 }
